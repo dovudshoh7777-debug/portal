@@ -2,357 +2,161 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#5b3df5">
-<title>Портал услуг — Xizmatlar portali — Портали хизматҳо</title>
-
-<!-- Скрипт Telegram Mini App: внутри Telegram применит тему, в обычном браузере просто игнорируется -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Портал услуг</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <style>
-  :root {
-    --bg: #f2f3f9;
-    --card: #ffffff;
-    --text: #1c1c2e;
-    --muted: #7a7a94;
-    --primary: #5b3df5;
-    --primary-2: #9a4dff;
-    --accent: #ff7a3d;
-    --green: #12b76a;
-    --radius: 18px;
-    --shadow: 0 6px 20px rgba(28, 28, 70, .10);
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text);
-    max-width: 480px; margin: 0 auto; min-height: 100vh;
-    padding-bottom: 40px;
-  }
-
-  /* ---------- Шапка с градиентом ---------- */
-  header {
-    background: linear-gradient(135deg, #5b3df5 0%, #9a4dff 55%, #ff5e8a 100%);
-    color: #fff;
-    padding: calc(18px + env(safe-area-inset-top)) 20px 26px;
-    border-radius: 0 0 28px 28px;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .logo {
-    width: 42px; height: 42px; border-radius: 14px;
-    background: rgba(255,255,255,.2); backdrop-filter: blur(4px);
-    display: grid; place-items: center; font-size: 22px;
-  }
-  .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: .3px; }
-  .brand small { display: block; font-size: 11px; opacity: .85; font-weight: 500; }
-  .lang { display: flex; gap: 4px; background: rgba(255,255,255,.18); padding: 4px; border-radius: 12px; }
-  .lang button {
-    border: none; background: transparent; color: rgba(255,255,255,.75);
-    padding: 6px 9px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .lang button.active { background: #fff; color: var(--primary); }
-
-  main { padding: 18px 16px 0; }
-
-  /* ---------- Блок валют ---------- */
-  section-title, .sec-title {
-    font-size: 16px; font-weight: 800; margin: 4px 0 12px; display: block;
-  }
-  .rates {
-    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
-  }
-  .rate {
-    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 14px 8px; text-align: center;
-  }
-  .rate .cur { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .rate .val { font-size: 18px; font-weight: 800; margin: 6px 0 2px; }
-  .rate .hint { font-size: 10px; color: var(--muted); }
-  .rate-updated {
-    font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center;
-  }
-
-  /* ---------- Категории ---------- */
-  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .cat {
-    background: var(--card); border: none; border-radius: 16px; box-shadow: var(--shadow);
-    padding: 14px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    font-size: 11px; font-weight: 600; color: var(--text); cursor: pointer; text-align: center;
-  }
-  .cat .ico { font-size: 24px; }
-  .cat:active { transform: scale(.95); }
-
-  /* ---------- Карточки услуг ---------- */
-  .cards { display: flex; flex-direction: column; gap: 12px; }
-  .card {
-    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 16px; display: flex; gap: 14px; align-items: flex-start;
-  }
-  .card .ico {
-    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
-    display: grid; place-items: center; font-size: 24px;
-  }
-  .card .info { flex: 1; }
-  .card h3 { font-size: 15px; font-weight: 700; }
-  .card p { font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; line-height: 1.45; }
-  .badge {
-    display: inline-block; font-size: 11px; font-weight: 800;
-    padding: 3px 9px; border-radius: 8px; margin-bottom: 10px;
-  }
-  .badge.green { background: #e6f9ef; color: var(--green); }
-  .badge.orange { background: #fff1e6; color: #f26b1d; }
-  .go {
-    display: block; text-align: center; text-decoration: none;
-    background: linear-gradient(135deg, var(--primary), var(--primary-2));
-    color: #fff; font-size: 13.5px; font-weight: 700;
-    padding: 11px; border-radius: 12px;
-  }
-  .go:active { transform: scale(.97); }
-
-  footer { text-align: center; font-size: 11px; color: var(--muted); padding: 24px 20px 0; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;padding-bottom:30px}
+.header{background:linear-gradient(135deg,#2481cc,#1a6eb5);color:#fff;padding:16px 16px 20px;border-radius:0 0 20px 20px}
+.header h1{font-size:20px;font-weight:700}
+.header p{font-size:13px;opacity:.85;margin-top:2px}
+.lang-switch{display:flex;gap:6px;margin-top:12px}
+.lang-btn{flex:1;padding:8px 0;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.lang-btn.active{background:#fff;color:#2481cc}
+.rates{margin:14px 12px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.rates h2{font-size:14px;color:#333;margin-bottom:10px}
+.rates-row{display:flex;gap:8px}
+.rate-card{flex:1;background:#f4f8fc;border-radius:10px;padding:10px 8px;text-align:center}
+.rate-card .cur{font-size:12px;color:#888;font-weight:600}
+.rate-card .val{font-size:15px;color:#2481cc;font-weight:700;margin-top:3px}
+.filters{display:flex;gap:8px;padding:0 12px;margin:4px 0 12px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter-btn{padding:8px 14px;border-radius:20px;border:none;background:#fff;color:#555;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:.2s}
+.filter-btn.active{background:#2481cc;color:#fff}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.service-card{background:#fff;border-radius:14px;padding:16px 14px;box-shadow:0 1px 4px rgba(0,0,0,.08);display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:.2s}
+.service-card:active{transform:scale(.97)}
+.service-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:10px}
+.service-title{font-size:14px;font-weight:700;color:#222}
+.service-desc{font-size:12px;color:#888;margin-top:4px;line-height:1.4}
+.service-btn{margin-top:12px;padding:8px 18px;border:none;border-radius:18px;background:#2481cc;color:#fff;font-size:12px;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;color:#999;font-size:13px;padding:30px 0}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;align-items:flex-end}
+.modal.open{display:flex}
+.modal-content{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:20px;max-height:70vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-header h3{font-size:17px;color:#222}
+.close-btn{border:none;background:#f0f2f5;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;color:#666}
+.modal-text{font-size:13px;color:#555;line-height:1.6}
+.modal-btn{width:100%;margin-top:16px;padding:12px;border:none;border-radius:12px;background:#2481cc;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="brand">
-    <div class="logo">🏛️</div>
-    <div>
-      <h1 id="appTitle">Портал услуг</h1>
-      <small id="appSub"></small>
-    </div>
-  </div>
-  <div class="lang">
-    <button data-lang="ru" class="active">RU</button>
-    <button data-lang="uz">UZ</button>
-    <button data-lang="tj">TJ</button>
-  </div>
-</header>
-
-<main>
-
-  <!-- Курсы валют -->
-  <section>
-    <span class="sec-title" id="ratesTitle"></span>
-    <div class="rates">
-      <div class="rate">
-        <div class="cur">USD → RUB</div>
-        <div class="val" id="usdRub">—</div>
-        <div class="hint" id="hUsdRub"></div>
-      </div>
-      <div class="rate">
-        <div class="cur">USD → TJS</div>
-        <div class="val" id="usdTjs">—</div>
-        <div class="hint" id="hUsdTjs"></div>
-      </div>
-      <div class="rate">
-        <div class="cur">RUB → TJS</div>
-        <div class="val" id="rubTjs">—</div>
-        <div class="hint" id="hRubTjs"></div>
-      </div>
-    </div>
-    <div class="rate-updated" id="rateUpdated"></div>
-  </section>
-
-  <!-- Категории -->
-  <section style="margin-top:22px">
-    <span class="sec-title" id="catsTitle"></span>
-    <div class="cats" id="cats"></div>
-  </section>
-
-  <!-- Карточки услуг -->
-  <section style="margin-top:22px">
-    <span class="sec-title" id="cardsTitle"></span>
-    <div class="cards" id="cards"></div>
-  </section>
-
-  <footer id="footer"></footer>
-</main>
-
+<div class="header">
+<h1 id="appTitle">Портал услуг</h1>
+<p id="appSubtitle">Всё необходимое в одном месте</p>
+<div class="lang-switch">
+<button class="lang-btn active" id="btn-ru" onclick="setLang('ru')">RU</button>
+<button class="lang-btn" id="btn-uz" onclick="setLang('uz')">UZ</button>
+<button class="lang-btn" id="btn-tj" onclick="setLang('tj')">TJ</button>
+</div>
+</div>
+<div class="rates">
+<h2 id="ratesTitle">Курс валют</h2>
+<div class="rates-row">
+<div class="rate-card"><div class="cur">USD</div><div class="val" id="rate-usd">—</div></div>
+<div class="rate-card"><div class="cur">EUR</div><div class="val" id="rate-eur">—</div></div>
+<div class="rate-card"><div class="cur">RUB</div><div class="val" id="rate-rub">—</div></div>
+</div>
+</div>
+<div class="filters" id="filters"></div>
+<div class="services" id="services"></div>
+<div class="modal" id="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h3 id="modalTitle"></h3>
+<button class="close-btn" onclick="closeModal()">✕</button>
+</div>
+<div class="modal-text" id="modalText"></div>
+<button class="modal-btn" id="modalBtn"></button>
+</div>
+</div>
 <script>
-/* ================= Переводы: русский / узбекский / таджикский ================= */
-const i18n = {
-  ru: {
-    title: "Портал услуг", sub: "Всё необходимое в одном месте",
-    rates: "📈 Курсы валют",
-    perUsdRub: "за 1 доллар", perUsdTjs: "за 1 доллар", perRubTjs: "за 1 рубль",
-    updated: "Обновлено: {time}", loadErr: "Не удалось загрузить курсы — проверьте интернет",
-    cats: "🚀 Категории", cards: "⭐ Популярные услуги",
-    footer: "© Портал услуг · Данные курсов предоставляются открытым API open.er-api.com",
-    go: "Перейти",
-    categories: [
-      { ico: "💸", name: "Займы" }, { ico: "💳", name: "Банковские карты" },
-      { ico: "✈️", name: "Авиабилеты" }, { ico: "🏠", name: "Работа и жильё" }
-    ],
-    services: [
-      { ico: "💸", bg: "#efe6ff", badge: "от 12% годовых", badgeCls: "orange",
-        title: "Онлайн-займ", text: "Быстрое одобрение, деньги на карту за 15 минут, без справок.",
-        btn: "Оформить займ" },
-      { ico: "💳", bg: "#e6f0ff", badge: "бесплатное обслуживание", badgeCls: "green",
-        title: "Банковская карта", text: "Дебетовая карта с кэшбэком до 5% и доставкой на дом.",
-        btn: "Заказать карту" },
-      { ico: "✈️", bg: "#e6f9ef", badge: "скидки до 30%", badgeCls: "green",
-        title: "Авиабилеты", text: "Дешёвые перелёты Душанбе — Москва — Ташкент и другие направления.",
-        btn: "Найти билеты" },
-      { ico: "🏠", bg: "#fff1e6", badge: "1000+ вакансий", badgeCls: "orange",
-        title: "Работа и жильё", text: "Вакансии, аренда квартир и покупка жилья в трёх странах.",
-        btn: "Смотреть" }
-    ]
-  },
-  uz: {
-    title: "Xizmatlar portali", sub: "Hammasi bir joyda",
-    rates: "📈 Valyuta kurslari",
-    perUsdRub: "1 dollar uchun", perUsdTjs: "1 dollar uchun", perRubTjs: "1 rubl uchun",
-    updated: "Yangilandi: {time}", loadErr: "Kurslarni yuklab bo'lmadi — internetni tekshiring",
-    cats: "🚀 Toifalar", cards: "⭐ Mashhur xizmatlar",
-    footer: "© Xizmatlar portali · Kurslar ochiq API open.er-api.com orqali",
-    go: "O'tish",
-    categories: [
-      { ico: "💸", name: "Kreditlar" }, { ico: "💳", name: "Bank kartalari" },
-      { ico: "✈️", name: "Aviachiptalar" }, { ico: "🏠", name: "Ish va uy" }
-    ],
-    services: [
-      { ico: "💸", bg: "#efe6ff", badge: "yillik 12% dan", badgeCls: "orange",
-        title: "Onlayn kredit", text: "Tez tasdiqlash, 15 daqiqada karta hisobiga pul, ma'lumotnomasiz.",
-        btn: "Kredit olish" },
-      { ico: "💳", bg: "#e6f0ff", badge: "bepul xizmat", badgeCls: "green",
-        title: "Bank kartasi", text: "5% gacha keshbek va uyga yetkazish bilan debet karta.",
-        btn: "Karta buyurtma" },
-      { ico: "✈️", bg: "#e6f9ef", badge: "30% gacha chegirma", badgeCls: "green",
-        title: "Aviachiptalar", text: "Dushanbe — Moskva — Toshkent va boshqa yo'nalishlarga arzon chiptalar.",
-        btn: "Chipta topish" },
-      { ico: "🏠", bg: "#fff1e6", badge: "1000+ vakansiya", badgeCls: "orange",
-        title: "Ish va uy", text: "Vakansiyalar, kvartira ijara va uylarni uchta davlatda sotib olish.",
-        btn: "Ko'rish" }
-    ]
-  },
-  tj: {
-    title: "Портали хизматҳо", sub: "Ҳама чиз дар як ҷо",
-    rates: "📈 Нархҳои асъор",
-    perUsdRub: "барои 1 доллар", perUsdTjs: "барои 1 доллар", perRubTjs: "барои 1 рубл",
-    updated: "Навсозӣ шуд: {time}", loadErr: "Нархҳо бор нашуданд — интернетро санҷед",
-    cats: "🚀 Категорияҳо", cards: "⭐ Хизматҳои маъмул",
-    footer: "© Портали хизматҳо · Нархҳо тавассути API кушодаи open.er-api.com",
-    go: Гузаштан"",
-    categories: [
-      { ico: "💸", name: "Қарзҳо" }, { ico: "💳", name: "Корти бонкӣ" },
-      { ico: "✈️", name: "Чиптаҳо" }, { ico: "🏠", name: "Кор ва манзил" }
-    ],
-    services: [
-      { ico: "💸", bg: "#efe6ff", badge: "аз 12% дар сол", badgeCls: "orange",
-        title: "Қарзи онлайн", text: "Тасдиқи зуд, пул ба корт дар 15 дақиқа, бе маълумотнома.",
-        btn: "Қарз гирифтан" },
-      { ico: "💳", bg: "#e6f0ff", badge: "хизмат ройгон", badgeCls: "green",
-        title: "Корти бонкӣ", text: "Корти дебетӣ бо кэшбэк то 5% ва расонидан ба хона.",
-        btn: "Корт фармоиш" },
-      { ico: "✈️", bg: "#e6f9ef", badge: "то 30% тахфиф", badgeCls: "green",
-        title: "Чиптаҳои ҳавоӣ", text: "Чиптаҳои арзан ба Душанбе — Маскав — Тошкент ва дигар самтҳо.",
-        btn: "Ҷустуҷӯи чипта" },
-      { ico: "🏠", bg: "#fff1e6", badge: "1000+ вакаansasия", badgeCls: "orange",
-        title: "Кор ва манзил", text: "Вакаансияҳо, иҷораи ҳоҷирҳо ва харидани манзил дар се кишвар.",
-        btn: "Дидан" }
-    ]
-  }
+const telegram=window.Telegram&&window.Telegram.WebApp?window.Telegram.WebApp:null;
+if(telegram){telegram.ready();telegram.expand();}
+const translations={
+ru:{title:"Портал услуг",subtitle:"Всё необходимое в одном месте",rates:"Курс валют (к 1 USD)",all:"Все",finance:"Финансы",travel:"Путешествия",work:"Работа",open:"Открыть",close:"Закрыть",apply:"Подать заявку",
+loan:{t:"Займ 0%",d:"Первый займ без процентов до 30 дней",m:"Оформите займ на выгодных условиях: первый займ 0% на срок до 30 дней. Быстрое решение, деньги на карту за 15 минут. Без скрытых комиссий."},
+avia:{t:"Авиабилеты",d:"Билеты по лучшим ценам авиакомпаний",m:"Поиск и покупка авиабилетов по направлениям Москва — Душанбе, Москва — Ташкент и другим. Сравнение цен сотен авиакомпаний, удобная оплата картой."},
+card:{t:"Дебетовая карта",d:"Бесплатное обслуживание и кэшбэк до 5%",m:"Дебетовая карта с бесплатным обслуживанием, кэшбэком до 5% в избранных категориях и процентом на остаток. Доставка карты курьером бесплатно."},
+job:{t:"Работа",d:"Вакансии для граждан Таджикистана и Узбекистана",m:"Актуальные вакансии в Москве и области: стройка, логистика, склад, сервис. Официальное трудоустройство, помощь с документами, жильё от работодателя."}},
+uz:{title:"Xizmatlar portali",subtitle:"Hammasi bir joyda",rates:"Valyuta kurslari (1 USD ga)",all:"Hammasi",finance:"Moliya",travel:"Sayohat",work:"Ish",open:"Ochish",close:"Yopish",apply:"Ariza yuborish",
+loan:{t:"0% kredit",d:"Birinchi kredit 30 kung foizsiz",m:"Qulay shartlarda kredit oling: birinchi kredit 30 kung 0%. Tez qaror, kartaga 15 daqiqada pul keladi. Yashirin komissiyalar yo'q."},
+avia:{t:"Aviachiptalar",d:"Eng yaxshi narxlarda chiptalar",m:"Moskva — Dushanbe, Moskva — Toshkent va boshqa yo'nalishlarga aviachiptalarni qidirish va sotib olish. Yuzlab aviakompaniya narxlarini solishtirish."},
+card:{t:"Debet karta",d:"Bepul xizmat va 5% gacha keshbek",m:"Bepul xizmat ko'rsatish, tanlangan toifalarda 5% gacha keshbek va qoldiqqa foiz bilan debet karta. Karta kuryer orqali bepul yetkaziladi."},
+job:{t:"Ish",d:"Tojikiston va O'zbekiston fuqarolari uchun ish o'rinlari",m:"Moskva va atrofida dolzarb ish o'rinlari: qurilish, logistika, ombor, servis. Rasmiy ishga kirish, hujjatlar bo'yicha yordam, ish beruvchi tomonidan turar joy."}},
+tj:{title:"Портали хизматрасонӣ",subtitle:"Ҳама чиз дар як ҷо",rates:"Курси арз (ба 1 USD)",all:"Ҳама",finance:"Молия",travel:"Сафар",work:"Кор",open:"Кушодан",close:"Пӯшидан",apply:"Ариза фиристодан",
+loan:{t:"Қарз 0%",d:"Қарзи аввал то 30 рӯз бе фоиз",m:"Қарзро дар шароити бамаротиба гиред: қарзи аввал то 30 рӯз 0%. Қарори зуд, пул ба корт дар 15 дақиқа. Комиссияҳои пинҳон нест."},
+avia:{t:"Билетҳои ҳавоӣ",d:"Билетҳо бо арзонтарин нархҳо",m:"Ҷустуҷӯ ва харидори билетҳои ҳавоӣ ба самтҳои Москва — Душанбе, Москва — Тошканд ва дигар. Муқоисаи нархҳои садҳо ширкати ҳавоӣ."},
+card:{t:"Корти дебетӣ",d:"Хизматрасонии ройгон ва кэшбэк то 5%",m:"Корти дебетӣ бо хизматрасонии ройгон, кэшбэк то 5% дар категорияҳои интихобӣ ва фоиз ба боқимонда. Расонидани корт ройгон."},
+job:{t:"Кор",d:"Вакансияҳо барои шаҳрвандони Тоҷикистон ва Ӯзбекистон",m:"Вакансияҳои нав дар Москва ва атроф: сохтмон, логистика, анбор, сервис. Ба кор қабул кардани расмӣ, кӯмак бо ҳуҷҷатҳо, манзил аз корфармо."}}
 };
-
-/* ================= Состояние ================= */
-let lang = localStorage.getItem("lang") || "ru";
-const $ = id => document.getElementById(id);
-
-/* Telegram: сообщаем, что мини-приложение развернулось */
-if (window.Telegram && Telegram.WebApp) {
-  Telegram.WebApp.ready();
-  Telegram.WebApp.expand();
+const services=[
+{id:"loan",cat:"finance",icon:"💰",bg:"#e8f7ee",color:"#1e9e5a"},
+{id:"avia",cat:"travel",icon:"✈️",bg:"#e8f0ff",color:"#2481cc"},
+{id:"card",cat:"finance",icon:"💳",bg:"#fff4e5",color:"#e8930c"},
+{id:"job",cat:"work",icon:"💼",bg:"#fdeaea",color:"#e05252"}
+];
+let lang="ru",activeCat="all";
+function setLang(l){lang=l;document.getElementById("btn-ru").classList.toggle("active",l==="ru");document.getElementById("btn-uz").classList.toggle("active",l==="uz");document.getElementById("btn-tj").classList.toggle("active",l==="tj");render();}
+async function loadRates(){
+try{
+const res=await fetch("https://open.er-api.com/v6/latest/USD");
+const data=await res.json();
+if(data&&data.rates){
+document.getElementById("rate-usd").textContent="1.00";
+document.getElementById("rate-eur").textContent=(1/data.rates.EUR).toFixed(2);
+document.getElementById("rate-rub").textContent=data.rates.RUB.toFixed(2);
+}else{fallbackRates();}
+}catch(e){fallbackRates();}
 }
-
-/* ================= Локализация ================= */
-function applyLang() {
-  const t = i18n[lang];
-  document.documentElement.lang = lang;
-  document.title = t.title;
-  $("appTitle").textContent = t.title;
-  $("appSub").textContent = t.sub;
-  $("ratesTitle").textContent = t.rates;
-  $("catsTitle").textContent = t.cats;
-  $("cardsTitle").textContent = t.cards;
-  $("hUsdRub").textContent = t.perUsdRub;
-  $("hUsdTjs").textContent = t.perUsdTjs;
-  $("hRubTjs").textContent = t.perRubTjs;
-  $("footer").textContent = t.footer;
-  document.querySelectorAll(".lang button").forEach(b =>
-    b.classList.toggle("active", b.dataset.lang === lang));
-
-  // Категории
-  $("cats").innerHTML = "";
-  t.categories.forEach(c => {
-    const btn = document.createElement("button");
-    btn.className = "cat";
-    btn.innerHTML = `<span class="ico">${c.ico}</span><span>${c.name}</span>`;
-    btn.onclick = () => alert(c.name); // заглушка — здесь потом откроем раздел
-    $("cats").appendChild(btn);
-  });
-
-  // Карточки услуг
-  $("cards").innerHTML = "";
-  t.services.forEach(s => {
-    const div = document.createElement("div");
-    div.className = "card";
-    div.innerHTML = `
-      <div class="ico" style="background:${s.bg}">${s.ico}</div>
-      <div class="info">
-        <h3>${s.title}</h3>
-        <p>${s.text}</p>
-        <span class="badge ${s.badgeCls}">${s.badge}</span>
-        <a class="go" href="#">${s.btn}</a>
-      </div>`;
-    $("cards").appendChild(div);
-  });
+function fallbackRates(){
+document.getElementById("rate-usd").textContent="1.00";
+document.getElementById("rate-eur").textContent="0.85";
+document.getElementById("rate-rub").textContent="—";
 }
-
-/* ================= Курсы валют (open.er-api.com, без ключа) ================= */
-async function loadRates() {
-  const t = i18n[lang];
-  try {
-    // Запрос к открытому API с базовой валютой USD
-    const res = await fetch("https://open.er-api.com/v6/latest/USD");
-    const data = await res.json();
-    if (data.result !== "success" || !data.rates) throw new Error("bad response");
-
-    const usdRub = data.rates.RUB;
-    const usdTjs = data.rates.TJS;
-    const rubTjs = usdTjs / usdRub; // пересчёт рубля в сомони через доллар
-
-    $("usdRub").textContent = usdRub.toFixed(2);
-    $("usdTjs").textContent = usdTjs.toFixed(2);
-    $("rubTjs").textContent = rubTjs.toFixed(3);
-
-    const time = new Date(data.time_last_update_utc || Date.now())
-      .toLocaleTimeString(lang === "ru" ? "ru-RU" : lang === "uz" ? "uz-UZ" : "tg-TJ",
-        { hour: "2-digit", minute: "2-digit" });
-    $("rateUpdated").textContent = t.updated.replace("{time}", time);
-  } catch (e) {
-    $("usdRub").textContent = "—";
-    $("usdTjs").textContent = "—";
-    $("rubTjs").textContent = "—";
-    $("rateUpdated").textContent = t.loadErr;
-  }
-}
-
-/* ================= События ================= */
-document.querySelectorAll(".lang button").forEach(b => {
-  b.onclick = () => {
-    lang = b.dataset.lang;
-    localStorage.setItem("lang", lang);
-    applyLang();
-    loadRates();
-  };
+function render(){
+const t=translations[lang];
+document.getElementById("appTitle").textContent=t.title;
+document.getElementById("appSubtitle").textContent=t.subtitle;
+document.getElementById("ratesTitle").textContent=t.rates;
+const cats=[["all",t.all],["finance",t.finance],["travel",t.travel],["work",t.work]];
+const filtersEl=document.getElementById("filters");
+filtersEl.innerHTML="";
+cats.forEach(c=>{
+const b=document.createElement("button");
+b.className="filter-btn"+(activeCat===c[0]?" active":"");
+b.textContent=c[1];
+b.onclick=()=>{activeCat=c[0];render();};
+filtersEl.appendChild(b);
 });
-
-/* ================= Старт ================= */
-applyLang();
+const servicesEl=document.getElementById("services");
+servicesEl.innerHTML="";
+const list=services.filter(s=>activeCat==="all"||s.cat===activeCat);
+if(list.length===0){servicesEl.innerHTML='<div class="empty">—</div>';return;}
+list.forEach(s=>{
+const st=t[s.id];
+const div=document.createElement("div");
+div.className="service-card";
+div.innerHTML='<div class="service-icon" style="background:'+s.bg+'">'+s.icon+'</div><div class="service-title">'+st.t+'</div><div class="service-desc">'+st.d+'</div><button class="service-btn">'+t.open+'</button>';
+div.onclick=()=>openModal(s.id);
+servicesEl.appendChild(div);
+});
+}
+function openModal(id){
+const t=translations[lang];
+const st=t[id];
+document.getElementById("modalTitle").textContent=st.t;
+document.getElementById("modalText").textContent=st.m;
+document.getElementById("modalBtn").textContent=t.apply;
+document.getElementById("modalBtn").onclick=()=>{closeModal();if(telegram&&telegram.openTelegramLink){telegram.openTelegramLink("https://t.me/");}else{window.open("https://t.me/","_blank");}};
+document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
 loadRates();
-setInterval(loadRates, 10 * 60 * 1000); // автообновление каждые 10 минут
+render();
 </script>
 </body>
 </html>
