@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#5b3df5">
+<title>Портал услуг — Xizmatlar portali — Портали хизматҳо</title>
+
+<!-- Скрипт Telegram Mini App: внутри Telegram применит тему, в обычном браузере просто игнорируется -->
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+  :root {
+    --bg: #f2f3f9;
+    --card: #ffffff;
+    --text: #1c1c2e;
+    --muted: #7a7a94;
+    --primary: #5b3df5;
+    --primary-2: #9a4dff;
+    --accent: #ff7a3d;
+    --green: #12b76a;
+    --radius: 18px;
+    --shadow: 0 6px 20px rgba(28, 28, 70, .10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    max-width: 480px; margin: 0 auto; min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* ---------- Шапка с градиентом ---------- */
+  header {
+    background: linear-gradient(135deg, #5b3df5 0%, #9a4dff 55%, #ff5e8a 100%);
+    color: #fff;
+    padding: calc(18px + env(safe-area-inset-top)) 20px 26px;
+    border-radius: 0 0 28px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 14px;
+    background: rgba(255,255,255,.2); backdrop-filter: blur(4px);
+    display: grid; place-items: center; font-size: 22px;
+  }
+  .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: .3px; }
+  .brand small { display: block; font-size: 11px; opacity: .85; font-weight: 500; }
+  .lang { display: flex; gap: 4px; background: rgba(255,255,255,.18); padding: 4px; border-radius: 12px; }
+  .lang button {
+    border: none; background: transparent; color: rgba(255,255,255,.75);
+    padding: 6px 9px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .lang button.active { background: #fff; color: var(--primary); }
+
+  main { padding: 18px 16px 0; }
+
+  /* ---------- Блок валют ---------- */
+  section-title, .sec-title {
+    font-size: 16px; font-weight: 800; margin: 4px 0 12px; display: block;
+  }
+  .rates {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+  }
+  .rate {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 14px 8px; text-align: center;
+  }
+  .rate .cur { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .rate .val { font-size: 18px; font-weight: 800; margin: 6px 0 2px; }
+  .rate .hint { font-size: 10px; color: var(--muted); }
+  .rate-updated {
+    font-size: 11px; color: var(--muted); margin-top: 8px; text-align: center;
+  }
+
+  /* ---------- Категории ---------- */
+  .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .cat {
+    background: var(--card); border: none; border-radius: 16px; box-shadow: var(--shadow);
+    padding: 14px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 600; color: var(--text); cursor: pointer; text-align: center;
+  }
+  .cat .ico { font-size: 24px; }
+  .cat:active { transform: scale(.95); }
+
+  /* ---------- Карточки услуг ---------- */
+  .cards { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 16px; display: flex; gap: 14px; align-items: flex-start;
+  }
+  .card .ico {
+    width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+    display: grid; place-items: center; font-size: 24px;
+  }
+  .card .info { flex: 1; }
+  .card h3 { font-size: 15px; font-weight: 700; }
+  .card p { font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; line-height: 1.45; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 800;
+    padding: 3px 9px; border-radius: 8px; margin-bottom: 10px;
+  }
+  .badge.green { background: #e6f9ef; color: var(--green); }
+  .badge.orange { background: #fff1e6; color: #f26b1d; }
+  .go {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; font-size: 13.5px; font-weight: 700;
+    padding: 11px; border-radius: 12px;
+  }
+  .go:active { transform: scale(.97); }
+
+  footer { text-align: center; font-size: 11px; color: var(--muted); padding: 24px 20px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">🏛️</div>
+    <div>
+      <h1 id="appTitle">Портал услуг</h1>
+      <small id="appSub"></small>
+    </div>
+  </div>
+  <div class="lang">
+    <button data-lang="ru" class="active">RU</button>
+    <button data-lang="uz">UZ</button>
+    <button data-lang="tj">TJ</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Курсы валют -->
+  <section>
+    <span class="sec-title" id="ratesTitle"></span>
+    <div class="rates">
+      <div class="rate">
+        <div class="cur">USD → RUB</div>
+        <div class="val" id="usdRub">—</div>
+        <div class="hint" id="hUsdRub"></div>
+      </div>
+      <div class="rate">
+        <div class="cur">USD → TJS</div>
+        <div class="val" id="usdTjs">—</div>
+        <div class="hint" id="hUsdTjs"></div>
+      </div>
+      <div class="rate">
+        <div class="cur">RUB → TJS</div>
+        <div class="val" id="rubTjs">—</div>
+        <div class="hint" id="hRubTjs"></div>
+      </div>
+    </div>
+    <div class="rate-updated" id="rateUpdated"></div>
+  </section>
+
+  <!-- Категории -->
+  <section style="margin-top:22px">
+    <span class="sec-title" id="catsTitle"></span>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <!-- Карточки услуг -->
+  <section style="margin-top:22px">
+    <span class="sec-title" id="cardsTitle"></span>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+/* ================= Переводы: русский / узбекский / таджикский ================= */
+const i18n = {
+  ru: {
+    title: "Портал услуг", sub: "Всё необходимое в одном месте",
+    rates: "📈 Курсы валют",
+    perUsdRub: "за 1 доллар", perUsdTjs: "за 1 доллар", perRubTjs: "за 1 рубль",
+    updated: "Обновлено: {time}", loadErr: "Не удалось загрузить курсы — проверьте интернет",
+    cats: "🚀 Категории", cards: "⭐ Популярные услуги",
+    footer: "© Портал услуг · Данные курсов предоставляются открытым API open.er-api.com",
+    go: "Перейти",
+    categories: [
+      { ico: "💸", name: "Займы" }, { ico: "💳", name: "Банковские карты" },
+      { ico: "✈️", name: "Авиабилеты" }, { ico: "🏠", name: "Работа и жильё" }
+    ],
+    services: [
+      { ico: "💸", bg: "#efe6ff", badge: "от 12% годовых", badgeCls: "orange",
+        title: "Онлайн-займ", text: "Быстрое одобрение, деньги на карту за 15 минут, без справок.",
+        btn: "Оформить займ" },
+      { ico: "💳", bg: "#e6f0ff", badge: "бесплатное обслуживание", badgeCls: "green",
+        title: "Банковская карта", text: "Дебетовая карта с кэшбэком до 5% и доставкой на дом.",
+        btn: "Заказать карту" },
+      { ico: "✈️", bg: "#e6f9ef", badge: "скидки до 30%", badgeCls: "green",
+        title: "Авиабилеты", text: "Дешёвые перелёты Душанбе — Москва — Ташкент и другие направления.",
+        btn: "Найти билеты" },
+      { ico: "🏠", bg: "#fff1e6", badge: "1000+ вакансий", badgeCls: "orange",
+        title: "Работа и жильё", text: "Вакансии, аренда квартир и покупка жилья в трёх странах.",
+        btn: "Смотреть" }
+    ]
+  },
+  uz: {
+    title: "Xizmatlar portali", sub: "Hammasi bir joyda",
+    rates: "📈 Valyuta kurslari",
+    perUsdRub: "1 dollar uchun", perUsdTjs: "1 dollar uchun", perRubTjs: "1 rubl uchun",
+    updated: "Yangilandi: {time}", loadErr: "Kurslarni yuklab bo'lmadi — internetni tekshiring",
+    cats: "🚀 Toifalar", cards: "⭐ Mashhur xizmatlar",
+    footer: "© Xizmatlar portali · Kurslar ochiq API open.er-api.com orqali",
+    go: "O'tish",
+    categories: [
+      { ico: "💸", name: "Kreditlar" }, { ico: "💳", name: "Bank kartalari" },
+      { ico: "✈️", name: "Aviachiptalar" }, { ico: "🏠", name: "Ish va uy" }
+    ],
+    services: [
+      { ico: "💸", bg: "#efe6ff", badge: "yillik 12% dan", badgeCls: "orange",
+        title: "Onlayn kredit", text: "Tez tasdiqlash, 15 daqiqada karta hisobiga pul, ma'lumotnomasiz.",
+        btn: "Kredit olish" },
+      { ico: "💳", bg: "#e6f0ff", badge: "bepul xizmat", badgeCls: "green",
+        title: "Bank kartasi", text: "5% gacha keshbek va uyga yetkazish bilan debet karta.",
+        btn: "Karta buyurtma" },
+      { ico: "✈️", bg: "#e6f9ef", badge: "30% gacha chegirma", badgeCls: "green",
+        title: "Aviachiptalar", text: "Dushanbe — Moskva — Toshkent va boshqa yo'nalishlarga arzon chiptalar.",
+        btn: "Chipta topish" },
+      { ico: "🏠", bg: "#fff1e6", badge: "1000+ vakansiya", badgeCls: "orange",
+        title: "Ish va uy", text: "Vakansiyalar, kvartira ijara va uylarni uchta davlatda sotib olish.",
+        btn: "Ko'rish" }
+    ]
+  },
+  tj: {
+    title: "Портали хизматҳо", sub: "Ҳама чиз дар як ҷо",
+    rates: "📈 Нархҳои асъор",
+    perUsdRub: "барои 1 доллар", perUsdTjs: "барои 1 доллар", perRubTjs: "барои 1 рубл",
+    updated: "Навсозӣ шуд: {time}", loadErr: "Нархҳо бор нашуданд — интернетро санҷед",
+    cats: "🚀 Категорияҳо", cards: "⭐ Хизматҳои маъмул",
+    footer: "© Портали хизматҳо · Нархҳо тавассути API кушодаи open.er-api.com",
+    go: Гузаштан"",
+    categories: [
+      { ico: "💸", name: "Қарзҳо" }, { ico: "💳", name: "Корти бонкӣ" },
+      { ico: "✈️", name: "Чиптаҳо" }, { ico: "🏠", name: "Кор ва манзил" }
+    ],
+    services: [
+      { ico: "💸", bg: "#efe6ff", badge: "аз 12% дар сол", badgeCls: "orange",
+        title: "Қарзи онлайн", text: "Тасдиқи зуд, пул ба корт дар 15 дақиқа, бе маълумотнома.",
+        btn: "Қарз гирифтан" },
+      { ico: "💳", bg: "#e6f0ff", badge: "хизмат ройгон", badgeCls: "green",
+        title: "Корти бонкӣ", text: "Корти дебетӣ бо кэшбэк то 5% ва расонидан ба хона.",
+        btn: "Корт фармоиш" },
+      { ico: "✈️", bg: "#e6f9ef", badge: "то 30% тахфиф", badgeCls: "green",
+        title: "Чиптаҳои ҳавоӣ", text: "Чиптаҳои арзан ба Душанбе — Маскав — Тошкент ва дигар самтҳо.",
+        btn: "Ҷустуҷӯи чипта" },
+      { ico: "🏠", bg: "#fff1e6", badge: "1000+ вакаansasия", badgeCls: "orange",
+        title: "Кор ва манзил", text: "Вакаансияҳо, иҷораи ҳоҷирҳо ва харидани манзил дар се кишвар.",
+        btn: "Дидан" }
+    ]
+  }
+};
+
+/* ================= Состояние ================= */
+let lang = localStorage.getItem("lang") || "ru";
+const $ = id => document.getElementById(id);
+
+/* Telegram: сообщаем, что мини-приложение развернулось */
+if (window.Telegram && Telegram.WebApp) {
+  Telegram.WebApp.ready();
+  Telegram.WebApp.expand();
+}
+
+/* ================= Локализация ================= */
+function applyLang() {
+  const t = i18n[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  $("appTitle").textContent = t.title;
+  $("appSub").textContent = t.sub;
+  $("ratesTitle").textContent = t.rates;
+  $("catsTitle").textContent = t.cats;
+  $("cardsTitle").textContent = t.cards;
+  $("hUsdRub").textContent = t.perUsdRub;
+  $("hUsdTjs").textContent = t.perUsdTjs;
+  $("hRubTjs").textContent = t.perRubTjs;
+  $("footer").textContent = t.footer;
+  document.querySelectorAll(".lang button").forEach(b =>
+    b.classList.toggle("active", b.dataset.lang === lang));
+
+  // Категории
+  $("cats").innerHTML = "";
+  t.categories.forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "cat";
+    btn.innerHTML = `<span class="ico">${c.ico}</span><span>${c.name}</span>`;
+    btn.onclick = () => alert(c.name); // заглушка — здесь потом откроем раздел
+    $("cats").appendChild(btn);
+  });
+
+  // Карточки услуг
+  $("cards").innerHTML = "";
+  t.services.forEach(s => {
+    const div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+      <div class="ico" style="background:${s.bg}">${s.ico}</div>
+      <div class="info">
+        <h3>${s.title}</h3>
+        <p>${s.text}</p>
+        <span class="badge ${s.badgeCls}">${s.badge}</span>
+        <a class="go" href="#">${s.btn}</a>
+      </div>`;
+    $("cards").appendChild(div);
+  });
+}
+
+/* ================= Курсы валют (open.er-api.com, без ключа) ================= */
+async function loadRates() {
+  const t = i18n[lang];
+  try {
+    // Запрос к открытому API с базовой валютой USD
+    const res = await fetch("https://open.er-api.com/v6/latest/USD");
+    const data = await res.json();
+    if (data.result !== "success" || !data.rates) throw new Error("bad response");
+
+    const usdRub = data.rates.RUB;
+    const usdTjs = data.rates.TJS;
+    const rubTjs = usdTjs / usdRub; // пересчёт рубля в сомони через доллар
+
+    $("usdRub").textContent = usdRub.toFixed(2);
+    $("usdTjs").textContent = usdTjs.toFixed(2);
+    $("rubTjs").textContent = rubTjs.toFixed(3);
+
+    const time = new Date(data.time_last_update_utc || Date.now())
+      .toLocaleTimeString(lang === "ru" ? "ru-RU" : lang === "uz" ? "uz-UZ" : "tg-TJ",
+        { hour: "2-digit", minute: "2-digit" });
+    $("rateUpdated").textContent = t.updated.replace("{time}", time);
+  } catch (e) {
+    $("usdRub").textContent = "—";
+    $("usdTjs").textContent = "—";
+    $("rubTjs").textContent = "—";
+    $("rateUpdated").textContent = t.loadErr;
+  }
+}
+
+/* ================= События ================= */
+document.querySelectorAll(".lang button").forEach(b => {
+  b.onclick = () => {
+    lang = b.dataset.lang;
+    localStorage.setItem("lang", lang);
+    applyLang();
+    loadRates();
+  };
+});
+
+/* ================= Старт ================= */
+applyLang();
+loadRates();
+setInterval(loadRates, 10 * 60 * 1000); // автообновление каждые 10 минут
+</script>
+</body>
+</html>
